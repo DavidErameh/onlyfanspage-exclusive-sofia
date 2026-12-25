@@ -1,9 +1,3 @@
-export type SocialLink = {
-  label: string;
-  href: string;
-  shortLabel: string;
-};
-
 export type SubscriptionPlan = {
   eyebrow: string;
   title: string;
@@ -18,6 +12,8 @@ export type ProfilePost = {
   caption: string;
   image: string;
   locked: boolean;
+  likes: number;
+  views: number;
 };
 
 export const profileConfig = {
@@ -43,14 +39,9 @@ export const profileConfig = {
     followers: '2,367 followers',
     status: 'Online now',
     verificationLabel: 'Verified creator',
-    coverImage: '/IMG-20261225-WA0042.jpg',
+    coverImage: '/IMG-20261225-WA0043.jpg',
     avatarImage: '/IMG-20261225-WA0042.jpg',
   },
-  socialLinks: [
-    { label: 'Instagram', shortLabel: 'IG', href: 'https://instagram.com/' },
-    { label: 'TikTok', shortLabel: 'TT', href: 'https://tiktok.com/' },
-    { label: 'X', shortLabel: 'X', href: 'https://x.com/' },
-  ] satisfies SocialLink[],
   subscriptions: {
     heading: 'Come a little closer',
     subheading: 'The private side of Sofia, delivered to you.',
@@ -71,67 +62,130 @@ export const profileConfig = {
   },
   posts: [
     {
-      id: 'open-1',
+      id: 'post-01',
       date: 'Today, 9:42 AM',
       caption: 'Slow mornings, strong coffee, and a very good reason to stay in bed a little longer.',
-      image: '/images/open-1.jpg',
+      image: '/IMG-20261225-WA0043.jpg',
       locked: false,
+      likes: 684,
+      views: 12480,
     },
     {
-      id: 'locked-1',
+      id: 'post-02',
       date: 'Yesterday, 8:16 PM',
       caption: 'A little preview from tonight. The rest is waiting for you inside.',
-      image: '/images/locked-1.jpg',
+      image: '/IMG-20261225-WA0042.jpg',
       locked: true,
+      likes: 927,
+      views: 18740,
     },
     {
-      id: 'locked-2',
+      id: 'post-03',
+      date: 'February 18, 2026',
+      caption: 'Pink skies, soft light, and a mood I wanted to keep all to myself.',
+      image: '/IMG-20261225-WA0043.jpg',
+      locked: true,
+      likes: 512,
+      views: 8360,
+    },
+    {
+      id: 'post-04',
+      date: 'February 15, 2026',
+      caption: 'Getting ready slowly is one of my favorite little luxuries.',
+      image: '/IMG-20261225-WA0042.jpg',
+      locked: false,
+      likes: 748,
+      views: 15620,
+    },
+    {
+      id: 'post-05',
+      date: 'February 12, 2026',
+      caption: 'New set, new mood. You are going to love this one.',
+      image: '/IMG-20261225-WA0043.jpg',
+      locked: true,
+      likes: 891,
+      views: 19480,
+    },
+    {
+      id: 'post-06',
+      date: 'February 9, 2026',
+      caption: 'A secret little look at what I have been working on this week.',
+      image: '/IMG-20261225-WA0042.jpg',
+      locked: true,
+      likes: 433,
+      views: 7240,
+    },
+    {
+      id: 'post-07',
+      date: 'February 6, 2026',
+      caption: 'Golden hour is better when it is just between us.',
+      image: '/IMG-20261225-WA0043.jpg',
+      locked: false,
+      likes: 976,
+      views: 17690,
+    },
+    {
+      id: 'post-08',
+      date: 'February 3, 2026',
+      caption: 'You asked for something softer. I listened.',
+      image: '/IMG-20261225-WA0042.jpg',
+      locked: true,
+      likes: 605,
+      views: 10930,
+    },
+    {
+      id: 'post-09',
+      date: 'January 31, 2026',
+      caption: 'A tiny look behind the scenes before the lights came on.',
+      image: '/IMG-20261225-WA0043.jpg',
+      locked: true,
+      likes: 821,
+      views: 14380,
+    },
+    {
+      id: 'post-10',
       date: 'January 28, 2026',
       caption: 'The kind of afternoon I wish I could bottle up and keep forever.',
-      image: '/images/locked-2.jpg',
-      locked: true,
+      image: '/IMG-20261225-WA0042.jpg',
+      locked: false,
+      likes: 569,
+      views: 9180,
     },
     {
-      id: 'locked-3',
+      id: 'post-11',
       date: 'January 25, 2026',
-      caption: 'New set, new mood. You are going to love this one.',
-      image: '/images/locked-3.jpg',
-      locked: true,
-    },
-    {
-      id: 'locked-4',
-      date: 'January 22, 2026',
-      caption: 'A secret little look at what I have been working on this week.',
-      image: '/images/locked-4.jpg',
-      locked: true,
-    },
-    {
-      id: 'locked-5',
-      date: 'January 19, 2026',
-      caption: 'Golden hour is better when it is just between us.',
-      image: '/images/locked-5.jpg',
-      locked: true,
-    },
-    {
-      id: 'locked-6',
-      date: 'January 16, 2026',
-      caption: 'You asked for something softer. I listened.',
-      image: '/images/locked-6.jpg',
-      locked: true,
-    },
-    {
-      id: 'locked-7',
-      date: 'January 12, 2026',
-      caption: 'A tiny look behind the scenes before the lights came on.',
-      image: '/images/locked-7.jpg',
-      locked: true,
-    },
-    {
-      id: 'locked-8',
-      date: 'January 8, 2026',
       caption: 'Starting the year exactly how I wanted to.',
-      image: '/images/locked-8.jpg',
+      image: '/IMG-20261225-WA0043.jpg',
       locked: true,
+      likes: 714,
+      views: 13260,
+    },
+    {
+      id: 'post-12',
+      date: 'January 22, 2026',
+      caption: 'A quiet little check-in from my favorite corner of the room.',
+      image: '/IMG-20261225-WA0042.jpg',
+      locked: true,
+      likes: 487,
+      views: 6480,
+    },
+    {
+      id: 'post-13',
+      date: 'January 19, 2026',
+      caption: 'Just enough sunlight to make staying in feel like the right choice.',
+      image: '/IMG-20261225-WA0043.jpg',
+      locked: true,
+      likes: 858,
+      views: 16140,
+    },
+    {
+      id: 'post-14',
+      date: 'January 16, 2026',
+      caption: 'One more for the archive before I disappear into the weekend.',
+      image: '/IMG-20261225-WA0042.jpg',
+      locked: true,
+      likes: 642,
+      views: 11870,
     },
   ] satisfies ProfilePost[],
   labels: {
@@ -140,7 +194,6 @@ export const profileConfig = {
     share: 'Share profile',
     copySuccess: 'Link copied',
     copyUnavailable: 'Copy unavailable',
-    menu: 'Open menu',
     postOptions: 'More post options',
     coverAlt: 'Creator cover image',
     openImageAlt: 'Sofia Amelia preview',
@@ -148,8 +201,9 @@ export const profileConfig = {
     unlock: 'Subscribe to unlock',
     lockedLabel: 'Subscribers only',
     previewLabel: 'Preview',
+    likesLabel: 'likes',
+    viewsLabel: 'views',
     privatePostLabel: 'Private post',
-    sharePostLabel: 'Share',
     missingImage: 'Image preview coming soon',
     coverKicker: 'Private journal',
     coverLine: 'Notes from the other side',

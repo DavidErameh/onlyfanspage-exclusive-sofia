@@ -6,20 +6,17 @@ import {
   Check,
   ChevronRight,
   CircleUserRound,
+  Eye,
   Grid3X3,
   Heart,
   Home,
-  Instagram,
+  Image,
   LockKeyhole,
   MapPin,
   MoreHorizontal,
-  Music2,
   UserRound,
   Play,
-  Send,
   Share2,
-  Sparkles,
-  X,
   Zap,
 } from 'lucide-react';
 import { profileConfig, type ProfilePost } from '@/config';
@@ -46,7 +43,7 @@ function FallbackImage({
   if (hasError) {
     return (
       <div className={`image-fallback image-fallback-${variant} ${className}`} role="img" aria-label={fallbackLabel}>
-        <Sparkles size={variant === 'avatar' ? 20 : 28} strokeWidth={1.5} />
+        <Image size={variant === 'avatar' ? 20 : 28} strokeWidth={1.5} />
         <span>{fallbackLabel}</span>
       </div>
     );
@@ -116,7 +113,7 @@ function App() {
       <div className="profile-frame">
         <header className="topbar">
           <div className="topbar-brand">
-            <div className="brand-dot"><Sparkles size={14} /></div>
+            <img className="brand-logo" src="/brand-logo.svg" alt="Sofia Amelia logo" />
             <span>{profileConfig.profile.displayName}</span>
           </div>
           <div className="topbar-actions">
@@ -182,16 +179,6 @@ function App() {
               <span>{profileConfig.labels.audienceNote}</span>
             </div>
           </div>
-
-          <div className="social-row" aria-label="Social links">
-            {profileConfig.socialLinks.map((social) => (
-              <a key={social.label} className="social-button" href={social.href} target="_blank" rel="noreferrer">
-                {social.shortLabel === 'IG' ? <Instagram size={16} /> : social.shortLabel === 'X' ? <X size={16} /> : <Music2 size={16} />}
-                <span>{social.label}</span>
-                <ArrowUpRight size={13} className="social-arrow" />
-              </a>
-            ))}
-          </div>
         </section>
 
         <section className="subscription-section" ref={subscriptionRef} aria-labelledby="subscription-heading">
@@ -254,7 +241,7 @@ function App() {
         </nav>
 
         <footer className="profile-footer">
-          <div className="footer-brand"><div className="brand-dot"><Sparkles size={12} /></div><span>{profileConfig.labels.footerBrand}</span></div>
+          <div className="footer-brand"><img className="brand-logo" src="/brand-logo.svg" alt="Sofia Amelia logo" /><span>{profileConfig.labels.footerBrand}</span></div>
           <span>{profileConfig.labels.footerNote}</span>
         </footer>
       </div>
@@ -292,8 +279,8 @@ function PostCard({ post, onUnlock }: { post: ProfilePost; onUnlock: () => void 
         {!post.locked && <div className="image-tag"><Play size={12} fill="currentColor" /> {profileConfig.labels.previewLabel}</div>}
       </div>
       <div className="post-footer">
-        <span><Heart size={16} /> {profileConfig.labels.privatePostLabel}</span>
-        <span><Send size={15} /> {profileConfig.labels.sharePostLabel}</span>
+        <span><Heart size={16} /> {post.likes.toLocaleString()} {profileConfig.labels.likesLabel}</span>
+        <span><Eye size={15} /> {post.views.toLocaleString()} {profileConfig.labels.viewsLabel}</span>
       </div>
     </article>
   );
