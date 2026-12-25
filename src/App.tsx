@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import {
   ArrowUp,
   ArrowUpRight,
@@ -113,7 +113,7 @@ function App() {
       <div className="profile-frame">
         <header className="topbar">
           <div className="topbar-brand">
-            <img className="brand-logo" src="/brand-logo.svg" alt="Sofia Amelia logo" />
+            <img className="brand-logo" src="/1000092768.png" alt="Sofia Amelia logo" />
             <span>{profileConfig.profile.displayName}</span>
           </div>
           <div className="topbar-actions">
@@ -179,6 +179,7 @@ function App() {
               <span>{profileConfig.labels.audienceNote}</span>
             </div>
           </div>
+
         </section>
 
         <section className="subscription-section" ref={subscriptionRef} aria-labelledby="subscription-heading">
@@ -220,8 +221,11 @@ function App() {
 
           {activeTab === 'posts' ? (
             <div className="post-feed">
-              {posts.map((post) => (
-                <PostCard key={post.id} post={post} onUnlock={scrollToSubscription} />
+              {posts.map((post, index) => (
+                <Fragment key={post.id}>
+                  {index === 6 && <SubscribeGate onUnlock={scrollToSubscription} />}
+                  <PostCard post={post} onUnlock={scrollToSubscription} />
+                </Fragment>
               ))}
             </div>
           ) : (
@@ -241,11 +245,23 @@ function App() {
         </nav>
 
         <footer className="profile-footer">
-          <div className="footer-brand"><img className="brand-logo" src="/brand-logo.svg" alt="Sofia Amelia logo" /><span>{profileConfig.labels.footerBrand}</span></div>
+          <div className="footer-brand"><img className="brand-logo" src="/1000092768.png" alt="Sofia Amelia logo" /><span>{profileConfig.labels.footerBrand}</span></div>
           <span>{profileConfig.labels.footerNote}</span>
         </footer>
       </div>
     </main>
+  );
+}
+
+function SubscribeGate({ onUnlock }: { onUnlock: () => void }) {
+  return (
+    <section className="subscribe-gate" aria-labelledby="subscribe-gate-heading">
+      <div className="subscribe-gate-icon"><LockKeyhole size={18} /></div>
+      <p className="subscribe-gate-eyebrow">Exclusive access</p>
+      <h3 id="subscribe-gate-heading">{profileConfig.labels.subscribeToSeeMore}</h3>
+      <p>{profileConfig.labels.morePics}</p>
+      <button className="unlock-button" onClick={onUnlock}>{profileConfig.labels.subscribeToSeeMore}<ChevronRight size={15} /></button>
+    </section>
   );
 }
 
