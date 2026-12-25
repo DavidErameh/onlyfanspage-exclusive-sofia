@@ -161,7 +161,7 @@ function App() {
           <div className="profile-intro">
             <div className="name-row">
               <h1>{profileConfig.profile.displayName}</h1>
-              <BadgeCheck className="verified-icon" size={21} fill="currentColor" aria-label={profileConfig.profile.verificationLabel} />
+              <VerifiedBadge size={21} label={profileConfig.profile.verificationLabel} />
             </div>
             <div className="meta-row">
               <span>{profileConfig.profile.username}</span>
@@ -223,7 +223,7 @@ function App() {
             <div className="post-feed">
               {posts.map((post, index) => (
                 <Fragment key={post.id}>
-                  {index === 6 && <SubscribeGate onUnlock={scrollToSubscription} />}
+                  {index === 5 && <SubscribeGate onUnlock={scrollToSubscription} />}
                   <PostCard post={post} onUnlock={scrollToSubscription} />
                 </Fragment>
               ))}
@@ -253,6 +253,15 @@ function App() {
   );
 }
 
+function VerifiedBadge({ size, label }: { size: number; label: string }) {
+  return (
+    <span className="verified-badge" aria-label={label}>
+      <BadgeCheck className="verified-shape" size={size} fill="currentColor" />
+      <Check className="verified-check" size={Math.max(8, Math.round(size * 0.52))} strokeWidth={3} />
+    </span>
+  );
+}
+
 function SubscribeGate({ onUnlock }: { onUnlock: () => void }) {
   return (
     <section className="subscribe-gate" aria-labelledby="subscribe-gate-heading">
@@ -277,7 +286,7 @@ function PostCard({ post, onUnlock }: { post: ProfilePost; onUnlock: () => void 
           className="post-avatar"
         />
         <div className="post-byline">
-          <div className="post-name-line"><strong>{profileConfig.profile.displayName}</strong><BadgeCheck size={14} fill="currentColor" /></div>
+          <div className="post-name-line"><strong>{profileConfig.profile.displayName}</strong><VerifiedBadge size={14} label={profileConfig.profile.verificationLabel} /></div>
           <span>{post.date}</span>
         </div>
         <button className="post-more" aria-label={profileConfig.labels.postOptions}><MoreHorizontal size={19} /></button>
